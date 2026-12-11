@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iSwiftCode — App Store Rejection Fix in 48 Hours & iOS Code Review Sessions</title>
+<meta name="description" content="App Store rejection fix in 48 hours for a fixed $490, and 1-hour iOS code review / architecture sessions for $150. By Omid Zaheri, Senior iOS Lead with 15 shipped apps.">
+<style>
+  :root{
+    --navy:#0A0F1C; --navy2:#0D162A; --card:#111C33; --line:#1E2C4A;
+    --orange:#F05138; --blue:#4CC2FF; --text:#EDF2FA; --muted:#9FB0C9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 60%,#0B1428 100%);
+    color:var(--text); line-height:1.65; min-height:100vh;
+  }
+  .wrap{max-width:1020px;margin:0 auto;padding:0 22px}
+  header{padding:28px 0 8px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .brand{font-weight:800;font-size:1.35rem;letter-spacing:.2px}
+  .brand .code{background:linear-gradient(90deg,var(--orange),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-size:.95rem}
+  nav a:hover{color:var(--blue)}
+  .hero{padding:56px 0 34px;text-align:center}
+  .hero h1{font-size:2.6rem;line-height:1.2;font-weight:800;max-width:820px;margin:0 auto 16px}
+  .hero h1 .hl{background:linear-gradient(90deg,var(--orange),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{color:var(--muted);max-width:680px;margin:0 auto;font-size:1.1rem}
+  .badge{display:inline-block;border:1px solid var(--line);background:rgba(76,194,255,.08);color:var(--blue);
+    padding:5px 14px;border-radius:999px;font-size:.85rem;font-weight:600;margin-bottom:20px}
+  .offers{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:26px 0 10px}
+  @media(max-width:760px){.offers{grid-template-columns:1fr}.hero h1{font-size:2rem}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column}
+  .card.featured{border-color:var(--orange);box-shadow:0 0 0 1px var(--orange),0 18px 44px rgba(240,81,56,.14)}
+  .tag{font-size:.78rem;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
+  .card.featured .tag{color:var(--orange)}
+  .card h2{font-size:1.55rem;line-height:1.3;margin-bottom:10px}
+  .price{font-size:2.3rem;font-weight:800;margin:8px 0 2px}
+  .price small{font-size:.95rem;color:var(--muted);font-weight:500}
+  .card .sub{color:var(--muted);margin-bottom:18px}
+  .card ul{list-style:none;margin-bottom:24px;flex:1}
+  .card li{padding:7px 0 7px 28px;position:relative;color:#D7E1F2}
+  .card li::before{content:"✓";position:absolute;left:0;color:var(--blue);font-weight:800}
+  .card.featured li::before{color:var(--orange)}
+  .btn{display:inline-block;text-align:center;text-decoration:none;font-weight:700;border-radius:12px;
+    padding:14px 22px;font-size:1rem;transition:transform .15s ease,opacity .15s ease}
+  .btn:hover{transform:translateY(-1px);opacity:.94}
+  .btn-orange{background:linear-gradient(90deg,var(--orange),#FF7A4D);color:#fff}
+  .btn-blue{background:linear-gradient(90deg,#1E9BE0,var(--blue));color:#04121F}
+  .note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px}
+  section{padding:44px 0 8px}
+  section h2{font-size:1.8rem;margin-bottom:14px}
+  section h2 .hl{color:var(--blue)}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  @media(max-width:760px){.grid3{grid-template-columns:1fr}}
+  .mini{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .mini h3{font-size:1.05rem;margin-bottom:8px}
+  .mini p{color:var(--muted);font-size:.96rem}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:18px}
+  @media(max-width:760px){.steps{grid-template-columns:1fr 1fr}}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+  .step .n{width:34px;height:34px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    font-weight:800;background:linear-gradient(135deg,var(--orange),var(--blue));color:#fff;margin-bottom:12px}
+  .step h3{font-size:1rem;margin-bottom:6px}
+  .step p{color:var(--muted);font-size:.94rem}
+  .faq{margin-top:16px}
+  .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+  .faq summary{cursor:pointer;font-weight:700}
+  .faq p{color:var(--muted);margin-top:8px}
+  .cta{text-align:center;padding:52px 0 30px}
+  .cta h2{font-size:2rem;margin-bottom:12px}
+  .cta p{color:var(--muted);max-width:600px;margin:0 auto 24px}
+  .cta .btn{margin:0 6px 10px}
+  footer{border-top:1px solid var(--line);margin-top:36px;padding:26px 0 40px;text-align:center;color:var(--muted);font-size:.95rem}
+  footer a{color:var(--muted);text-decoration:none;margin:0 10px}
+  footer a:hover{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand"><span class="code">&lt;/&gt;</span> iSwiftCode</div>
+    <nav>
+      <a href="#offers">Offers</a>
+      <a href="#why">Why Omid</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="badge">By Omid Zaheri · Senior iOS Lead · 15 shipped apps</div>
+    <h1>Rejected by App Review?<br><span class="hl">Fixed and resubmitted in 48 hours.</span></h1>
+    <p>Two fixed-price ways to work with a senior iOS lead who ships real apps:
+       an emergency App Store rejection fix, and focused 1-hour code review &amp; architecture sessions.
+       No hourly billing surprises. No waiting weeks for an agency.</p>
+  </div>
+
+  <div class="offers" id="offers">
+
+    <div class="card featured">
+      <div class="tag">Emergency · 48 hours</div>
+      <h2>App Store Rejection Fix</h2>
+      <div class="price">$490 <small>fixed price</small></div>
+      <p class="sub">Your app was rejected and every day off the store costs you users.
+         Send me the rejection — I handle the fix and the resubmission.</p>
+      <ul>
+        <li>Full analysis of Apple's rejection reason and guideline</li>
+        <li>Code, metadata, or policy fix — whatever the rejection actually needs</li>
+        <li>Reply to App Review drafted and sent, in the language reviewers expect</li>
+        <li>Resubmission handled end to end, within 48 hours of receiving access</li>
+        <li>Clear written summary of what was wrong and what changed</li>
+        <li>If the same rejection comes back, the follow-up round is on me</li>
+      </ul>
+      <a class="btn btn-orange" href="mailto:omidzaheriidev@gmail.com?subject=App%20Store%20Rejection%20Fix%20%E2%80%94%2048h">Fix my rejection →</a>
+      <p class="note">Or DM <a href="https://www.instagram.com/iswiftcode" style="color:var(--blue)">@iswiftcode</a> on Instagram with a screenshot of the rejection.</p>
+    </div>
+
+    <div class="card">
+      <div class="tag">1 hour · Video call</div>
+      <h2>Code Review / Architecture Session</h2>
+      <div class="price">$150 <small>per session</small></div>
+      <p class="sub">One focused hour with a senior iOS lead on your codebase, your architecture,
+         or the decision you're stuck on.</p>
+      <ul>
+        <li>Live review of your Swift / SwiftUI code or architecture</li>
+        <li>Concrete fixes for performance, retain cycles, and state management</li>
+        <li>Architecture direction: modularization, MVVM, navigation, networking</li>
+        <li>App Store readiness check before you submit</li>
+        <li>Written action list after the call — what to change, in what order</li>
+        <li>Good for indie devs, startups, and teams without a senior iOS lead</li>
+      </ul>
+      <a class="btn btn-blue" href="mailto:omidzaheriidev@gmail.com?subject=Code%20Review%20%2F%20Architecture%20Session">Book a session →</a>
+      <p class="note">Send a short brief and a link to the code (or screenshots) when you book.</p>
+    </div>
+
+  </div>
+
+  <section id="why">
+    <h2>Why <span class="hl">Omid</span></h2>
+    <div class="grid3">
+      <div class="mini">
+        <h3>15 apps shipped</h3>
+        <p>Real App Store releases, maintained over years — including long-running consumer apps.
+           Rejections, review replies, and resubmissions are routine, not theory.</p>
+      </div>
+      <div class="mini">
+        <h3>Senior iOS Lead</h3>
+        <p>Leads iOS development end to end: architecture decisions, code review ownership,
+           mentoring, and product design input. You get lead-level judgment, not just code.</p>
+      </div>
+      <div class="mini">
+        <h3>Full-stack perspective</h3>
+        <p>Also builds backend with PHP/Laravel and Python and configures servers —
+           so fixes cover the API and policy side too, not only the app binary.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <h2>How it <span class="hl">works</span></h2>
+    <div class="steps">
+      <div class="step"><div class="n">1</div><h3>Send the details</h3>
+        <p>Email or DM with the rejection message (or your session brief). You get a straight answer on whether it's fixable in 48 hours.</p></div>
+      <div class="step"><div class="n">2</div><h3>Confirm &amp; pay</h3>
+        <p>Fixed price agreed up front. Payment details shared once the scope is confirmed — no open-ended hourly meter.</p></div>
+      <div class="step"><div class="n">3</div><h3>Fix &amp; resubmit</h3>
+        <p>Omid implements the fix, drafts the App Review reply, and resubmits within 48 hours of receiving the access needed.</p></div>
+      <div class="step"><div class="n">4</div><h3>Summary &amp; follow-up</h3>
+        <p>You receive a written summary of the cause and the change. If the same rejection returns, the next round is included.</p></div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>What do you need from me for a rejection fix?</summary>
+        <p>The rejection message from App Store Connect, and temporary access to the app in
+           App Store Connect (or a TestFlight build plus the relevant code). Access is used only
+           for the fix and can be revoked right after.</p>
+      </details>
+      <details>
+        <summary>What if the rejection needs more than a quick fix?</summary>
+        <p>You'll know before paying. If the issue is bigger than the 48-hour scope, you get an
+           honest assessment and a separate quote — or a clear explanation of what your team needs to change.</p>
+      </details>
+      <details>
+        <summary>Can you guarantee approval?</summary>
+        <p>No one can guarantee Apple's decision. What is guaranteed: a correct fix for the stated
+           guideline, a professional review reply, resubmission within 48 hours, and a free follow-up
+           round if the same rejection comes back.</p>
+      </details>
+      <details>
+        <summary>How does the code review session work?</summary>
+        <p>A 1-hour video call. Send your brief and code link beforehand so the hour is spent on
+           decisions and fixes, not setup. You receive a written action list afterwards.</p>
+      </details>
+      <details>
+        <summary>How do I pay?</summary>
+        <p>Payment details are shared when the scope is confirmed. Both offers are fixed-price —
+           $490 for the rejection fix, $150 for the session — with no hidden extras.</p>
+      </details>
+    </div>
+  </section>
+
+  <div class="cta">
+    <h2>Stuck in review, or stuck on a decision?</h2>
+    <p>Send the rejection or your brief today. You'll get a straight, senior-level answer —
+       and if it's fixable in 48 hours, it will be fixed in 48 hours.</p>
+    <a class="btn btn-orange" href="mailto:omidzaheriidev@gmail.com?subject=App%20Store%20Rejection%20Fix%20%E2%80%94%2048h">Fix my rejection — $490</a>
+    <a class="btn btn-blue" href="mailto:omidzaheriidev@gmail.com?subject=Code%20Review%20%2F%20Architecture%20Session">Book a session — $150</a>
+  </div>
+
+  <footer>
+    <div style="margin-bottom:12px">
+      <a href="https://www.instagram.com/iswiftcode">Instagram @iswiftcode</a>·
+      <a href="https://www.linkedin.com/in/omidzaheri/">LinkedIn</a>·
+      <a href="https://www.youtube.com/@iswiftcode">YouTube @iswiftcode</a>·
+      <a href="https://github.com/omidzaheri">GitHub</a>·
+      <a href="https://omidzaheri.ir/">omidzaheri.ir</a>
+    </div>
+    <div>iSwiftCode — Swift &amp; SwiftUI, explained simply. By Omid Zaheri, Senior iOS Lead.</div>
+  </footer>
+
+</div>
+</body>
+</html>
