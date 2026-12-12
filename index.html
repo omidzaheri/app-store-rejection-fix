@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>iSwiftCode — App Store Rejection Fix in 48 Hours & iOS Code Review Sessions</title>
-<meta name="description" content="App Store rejection fix in 48 hours for a fixed $490, and 1-hour iOS code review / architecture sessions for $150. By Omid Zaheri, Senior iOS Lead with 15 shipped apps.">
+<title>iSwiftCode — App Store Rejection Fix, 4.3 Shield & iOS Code Review Sessions</title>
+<meta name="description" content="App Store rejection fix in 48 hours ($490), 4.3 Shield pre-submission sprint for AI-built apps ($190 audit / $790 sprint), and 1-hour iOS code review sessions ($150). By Omid Zaheri, Senior iOS Lead with 15 shipped apps.">
 <style>
   :root{
     --navy:#0A0F1C; --navy2:#0D162A; --card:#111C33; --line:#1E2C4A;
@@ -47,6 +47,13 @@
   .btn:hover{transform:translateY(-1px);opacity:.94}
   .btn-orange{background:linear-gradient(90deg,var(--orange),#FF7A4D);color:#fff}
   .btn-blue{background:linear-gradient(90deg,#1E9BE0,var(--blue));color:#04121F}
+  .card.wide{grid-column:1/-1}
+  .tiers{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 18px}
+  @media(max-width:760px){.tiers{grid-template-columns:1fr}}
+  .tier{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:rgba(76,194,255,.04)}
+  .tier h3{font-size:1rem;margin-bottom:4px}
+  .tier .price{font-size:1.7rem}
+  .tier p{color:var(--muted);font-size:.94rem}
   .note{font-size:.85rem;color:var(--muted);text-align:center;margin-top:12px}
   section{padding:44px 0 8px}
   section h2{font-size:1.8rem;margin-bottom:14px}
@@ -135,6 +142,39 @@
       <p class="note">Send a short brief and a link to the code (or screenshots) when you book.</p>
     </div>
 
+    <div class="card wide" id="shield">
+      <div class="tag">Before you submit · AI-built apps</div>
+      <h2>4.3 Shield — Pre-Submission Sprint</h2>
+      <p class="sub">Built your app with AI tools? Apps that look like templates get rejected under
+         Guideline 4.3 (spam / duplicate) and 4.2.6 — often before a human ever sees the value in them.
+         4.3 Shield differentiates your app and prepares the submission so App Review sees a real product,
+         not another template.</p>
+      <div class="tiers">
+        <div class="tier">
+          <h3>Shield Audit</h3>
+          <div class="price">$190 <small>fixed</small></div>
+          <p>A senior review of your app, metadata, and submission package against 4.3 / 4.2.6 risk —
+             with a written, prioritized list of exactly what to change before you submit.</p>
+        </div>
+        <div class="tier">
+          <h3>Shield Sprint</h3>
+          <div class="price">$790 <small>fixed</small></div>
+          <p>The audit, plus hands-on differentiation: native features and UX touches that make the app
+             unmistakably yours, metadata and screenshots rewritten, and the App Review notes prepared.</p>
+        </div>
+      </div>
+      <ul>
+        <li>Guideline 4.3 / 4.2.6 risk analysis of the app as reviewers will see it</li>
+        <li>Differentiation plan: what makes this app distinct, stated clearly and visibly</li>
+        <li>Native-value improvements — real iOS features, not a wrapped template</li>
+        <li>Metadata, screenshots, and description aligned with the differentiation story</li>
+        <li>App Review notes drafted so the reviewer understands the product in minutes</li>
+        <li>Honest scope up front — no approval guarantees, ever; a stronger submission, always</li>
+      </ul>
+      <a class="btn btn-orange" href="mailto:omidzaheriidev@gmail.com?subject=4.3%20Shield%20%E2%80%94%20Pre-Submission%20Sprint">Shield my submission →</a>
+      <p class="note">Send your TestFlight link or app description and get a straight read on your 4.3 risk before you pay.</p>
+    </div>
+
   </div>
 
   <section id="why">
@@ -193,6 +233,14 @@
            round if the same rejection comes back.</p>
       </details>
       <details>
+        <summary>What is 4.3 Shield, and who is it for?</summary>
+        <p>For founders who built an app with AI tools and are about to submit — or were already
+           rejected under Guideline 4.3 / 4.2.6 for looking like a template. The $190 audit maps your
+           risk and the exact changes needed; the $790 sprint implements the differentiation and
+           prepares the full submission package. Like every offer here, approval itself is Apple's
+           decision and cannot be guaranteed.</p>
+      </details>
+      <details>
         <summary>How does the code review session work?</summary>
         <p>A 1-hour video call. Send your brief and code link beforehand so the hour is spent on
            decisions and fixes, not setup. You receive a written action list afterwards.</p>
@@ -200,7 +248,7 @@
       <details>
         <summary>How do I pay?</summary>
         <p>Payment details are shared when the scope is confirmed. Both offers are fixed-price —
-           $490 for the rejection fix, $150 for the session — with no hidden extras.</p>
+           $490 for the rejection fix, $190 / $790 for 4.3 Shield, $150 for the session — with no hidden extras.</p>
       </details>
     </div>
   </section>
@@ -210,6 +258,7 @@
     <p>Send the rejection or your brief today. You'll get a straight, senior-level answer —
        and if it's fixable in 48 hours, it will be fixed in 48 hours.</p>
     <a class="btn btn-orange" href="mailto:omidzaheriidev@gmail.com?subject=App%20Store%20Rejection%20Fix%20%E2%80%94%2048h">Fix my rejection — $490</a>
+    <a class="btn btn-orange" href="mailto:omidzaheriidev@gmail.com?subject=4.3%20Shield%20%E2%80%94%20Pre-Submission%20Sprint">4.3 Shield — from $190</a>
     <a class="btn btn-blue" href="mailto:omidzaheriidev@gmail.com?subject=Code%20Review%20%2F%20Architecture%20Session">Book a session — $150</a>
   </div>
 
